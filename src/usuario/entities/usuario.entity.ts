@@ -15,6 +15,12 @@ export class Usuario {
     @Column({length: 255, nullable: false, select: false})
     password: string;
 
+    @Column({default: 0})
+    intentosFallidos: number;
+
+    @Column({type: "datetime", nullable: true})
+    bloqueadoHasta: Date | null;
+
     @OneToMany(() => UsuarioRol, (usuarioRol) => usuarioRol.usuario)
     roles: Relation<UsuarioRol[]>
 }

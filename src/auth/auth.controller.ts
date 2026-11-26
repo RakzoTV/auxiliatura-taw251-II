@@ -9,7 +9,10 @@ import { Roles } from './decorators/roles.decorator.js';
 import { TipoRol } from '../rol/entities/rol.entity.js';
 import { RolesGuard } from './guards/roles.guard.js';
 import { Auth } from './decorators/auth.decorator.js';
+import { Throttle, ThrottlerGuard } from '@nestjs/throttler';
 
+@UseGuards(ThrottlerGuard)
+@Throttle({default: {limit: 8, ttl: 60000}})
 @Controller('auth')
 export class AuthController {
 
@@ -17,6 +20,7 @@ export class AuthController {
         private readonly authService: AuthService
     ){}
 
+    @Throttle({default: {limit: 5, ttl: 60000}})
     @Post("login")
     login(@Body() loginDto: LoginDto ) {
         return this.authService.login(loginDto);
