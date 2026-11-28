@@ -21,6 +21,9 @@ export class Usuario {
     @Column({type: "datetime", nullable: true})
     bloqueadoHasta: Date | null;
 
+    @Column({default: false})
+    debeCambiarPassword: boolean;
+
     @OneToMany(() => UsuarioRol, (usuarioRol) => usuarioRol.usuario)
     roles: Relation<UsuarioRol[]>
 }
