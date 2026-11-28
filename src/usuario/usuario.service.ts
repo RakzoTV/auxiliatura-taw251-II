@@ -1,4 +1,4 @@
-import { BadRequestException, Injectable } from '@nestjs/common';
+import { BadRequestException, Injectable, NotFoundException } from '@nestjs/common';
 import { CreateUsuarioDto } from './dto/create-usuario.dto.js';
 import { UpdateUsuarioDto } from './dto/update-usuario.dto.js';
 import { Repository } from 'typeorm';
@@ -51,6 +51,7 @@ export class UsuarioService {
         username: true,
         intentosFallidos: true,
         bloqueadoHasta: true,
+        debeCambiarPassword: true,
         roles: {
           idUsuarioRol: true,
           rol: {
@@ -61,6 +62,14 @@ export class UsuarioService {
       }
     })
   }
+
+  async findOneWithPassword(idUsuario: number){
+    return await this.usuarioRepository.findOne({
+      where: {idUsuario},
+      select: { idUsuario: true, password: true }
+    })
+  }
+
 
   async findAll() {
     const usuarios = await this.usuarioRepository.find({
@@ -88,6 +97,19 @@ export class UsuarioService {
       intentosFallidos: intentos,
       bloqueadoHasta: bloqueadoHasta
     })
+  }
+
+  async updatePassword(idUsuario: number, passwordHash: string, debeCambiarPassword: boolean){
+    const result = await this.usuarioRepository.update(idUsuario, {
+      password: passwordHash,
+      debeCambiarPassword,
+      intentosFallidos: 0,
+      bloqueadoHasta: null
+    })
+
+    if(result.affected === 0){
+      throw new NotFoundException("El usuario no existe")
+    }
   }
 
   remove(id: number) {

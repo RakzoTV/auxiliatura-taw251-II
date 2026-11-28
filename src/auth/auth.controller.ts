@@ -1,4 +1,4 @@
-import { Body, Controller, Get, Post, Request, UseGuards } from '@nestjs/common';
+import { Body, Controller, Get, Patch, Post, Request, UseGuards } from '@nestjs/common';
 import { UsuarioService } from '../usuario/usuario.service.js';
 import { AuthService } from './auth.service.js';
 import { LoginDto } from './dto/login.dto.js';
@@ -10,6 +10,8 @@ import { TipoRol } from '../rol/entities/rol.entity.js';
 import { RolesGuard } from './guards/roles.guard.js';
 import { Auth } from './decorators/auth.decorator.js';
 import { Throttle, ThrottlerGuard } from '@nestjs/throttler';
+import { PermitirPasswordTemporal } from './decorators/permitir-password-temporal.decorator.js';
+import { ChangePasswordDto } from './dto/change-password.dto.js';
 
 @UseGuards(ThrottlerGuard)
 @Throttle({default: {limit: 8, ttl: 60000}})
@@ -29,6 +31,13 @@ export class AuthController {
     @Post("register")
     register(@Body() registerDto: CreateUsuarioDto){
         return this.authService.register(registerDto);
+    }
+
+    @Patch("change-password")
+    @UseGuards(AuthGuard)
+    @PermitirPasswordTemporal()
+    changePassword(@Request() req: any, @Body() ChangePasswordDto: ChangePasswordDto ){
+        return this.authService.changePassword(req.user.idUsuario, req.user.email, ChangePasswordDto)
     }
 
     @Get("prueba")
