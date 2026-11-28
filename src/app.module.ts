@@ -17,6 +17,8 @@ import { RolModule } from './rol/rol.module.js';
 import { UsuarioRolModule } from './usuario_rol/usuario_rol.module.js';
 import { ReporteModule } from './reporte/reporte.module.js';
 import { ThrottlerModule } from '@nestjs/throttler';
+import { MailService } from './mail/mail.service.js';
+import { MailModule } from './mail/mail.module.js';
 
 @Module({
   imports: [
@@ -52,8 +54,9 @@ import { ThrottlerModule } from '@nestjs/throttler';
     AuthModule,
     RolModule,
     UsuarioRolModule,
-    ReporteModule],
+    ReporteModule,
+    MailModule],
   controllers: [AppController],
-  providers: [AppService],
+  providers: [AppService, MailService],
 })
 export class AppModule { }

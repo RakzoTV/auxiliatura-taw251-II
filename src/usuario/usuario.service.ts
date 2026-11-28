@@ -99,6 +99,12 @@ export class UsuarioService {
     })
   }
 
+  async updatePasswordFromEmail(idUsuario: number, passwordHash: string){
+    await this.usuarioRepository.update(idUsuario, {
+      password: passwordHash
+    })
+  }
+
   async updatePassword(idUsuario: number, passwordHash: string, debeCambiarPassword: boolean){
     const result = await this.usuarioRepository.update(idUsuario, {
       password: passwordHash,
