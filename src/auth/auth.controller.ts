@@ -12,6 +12,9 @@ import { Auth } from './decorators/auth.decorator.js';
 import { Throttle, ThrottlerGuard } from '@nestjs/throttler';
 import { PermitirPasswordTemporal } from './decorators/permitir-password-temporal.decorator.js';
 import { ChangePasswordDto } from './dto/change-password.dto.js';
+import { ForgotPasswordDto } from './dto/forgot-password.dto.js';
+import { VerifyCodeDto } from './dto/verify-code.dto.js';
+import { ResetPasswordDto } from './dto/reset-password.dto.js';
 
 @UseGuards(ThrottlerGuard)
 @Throttle({default: {limit: 8, ttl: 60000}})
@@ -38,6 +41,21 @@ export class AuthController {
     @PermitirPasswordTemporal()
     changePassword(@Request() req: any, @Body() ChangePasswordDto: ChangePasswordDto ){
         return this.authService.changePassword(req.user.idUsuario, req.user.email, ChangePasswordDto)
+    }
+
+    @Post("send-recovery-code")
+    sendRecoveryCode(@Body() forgotPasswordDto: ForgotPasswordDto){
+        return this.authService.sendRecoveryCode(forgotPasswordDto);
+    }
+
+    @Post("verify-code")
+    verifyCode(@Body() verifyCodeDto: VerifyCodeDto){
+        return this.authService.verifyCode(verifyCodeDto);
+    }
+
+    @Post("reset-password")
+    resetPassword(@Body() resetPasswordDto: ResetPasswordDto){
+        return this.authService.resetPassword(resetPasswordDto)
     }
 
     @Get("prueba")
