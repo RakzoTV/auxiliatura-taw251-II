@@ -16,12 +16,17 @@ import { AuthModule } from './auth/auth.module.js';
 import { RolModule } from './rol/rol.module.js';
 import { UsuarioRolModule } from './usuario_rol/usuario_rol.module.js';
 import { ReporteModule } from './reporte/reporte.module.js';
+import { ThrottlerModule } from '@nestjs/throttler';
 
 @Module({
   imports: [
     ConfigModule.forRoot({
       isGlobal: true
     }),
+    ThrottlerModule.forRoot([{
+      ttl: 60000,
+      limit: 10
+    }]),
     TypeOrmModule.forRootAsync({
       inject: [ConfigService],
       useFactory: (config: ConfigService) => ({

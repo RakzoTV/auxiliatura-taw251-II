@@ -49,6 +49,8 @@ export class UsuarioService {
         idUsuario: true,
         password: true,
         username: true,
+        intentosFallidos: true,
+        bloqueadoHasta: true,
         roles: {
           idUsuarioRol: true,
           rol: {
@@ -79,6 +81,13 @@ export class UsuarioService {
 
   update(id: number, updateUsuarioDto: UpdateUsuarioDto) {
     return `This action updates a #${id} usuario`;
+  }
+
+  async updateTries(idUsuario: number, intentos: number, bloqueadoHasta: Date | null){
+    await this.usuarioRepository.update(idUsuario, {
+      intentosFallidos: intentos,
+      bloqueadoHasta: bloqueadoHasta
+    })
   }
 
   remove(id: number) {
