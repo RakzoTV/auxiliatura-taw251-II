@@ -18,7 +18,7 @@ export class Usuario {
     @Column({default: 0})
     intentosFallidos: number;
 
-    @Column({type: "datetime", nullable: true})
+    @Column({type: "timestamptz", nullable: true})
     bloqueadoHasta: Date | null;
 
     @Column({default: false})

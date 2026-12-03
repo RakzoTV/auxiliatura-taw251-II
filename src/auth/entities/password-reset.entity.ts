@@ -12,7 +12,7 @@ export class PasswordReset {
     @Column()
     codigoHash: string;
 
-    @Column({type: "datetime"})
+    @Column({type: "timestamptz"})
     expiraEn: Date;
 
     @Column({default: 0})
