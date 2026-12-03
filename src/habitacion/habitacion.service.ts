@@ -53,7 +53,10 @@ export class HabitacionService {
   async findOne(id: number) {
 
     //findOneBy por detras hace SELECT * FROM habitaciones WHERE idHabitacion = ?
-    const habitacion = await this.habitacionRepository.findOneBy({ idHabitacion: id })
+    const habitacion = await this.habitacionRepository.findOne({ 
+      where: {idHabitacion: id},
+      relations: { detalleHabitacion: true}
+     })
     if (!habitacion) {
       throw new NotFoundException("habitacion no encontrada")
     }

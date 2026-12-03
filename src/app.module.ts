@@ -32,7 +32,7 @@ import { MailModule } from './mail/mail.module.js';
     TypeOrmModule.forRootAsync({
       inject: [ConfigService],
       useFactory: (config: ConfigService) => ({
-        type: "postgres",
+        type: "mysql",
         host: config.get<string>("DB_HOST"),
         port: Number(config.get("DB_PORT")),
         username: config.get<string>("DB_USER"),

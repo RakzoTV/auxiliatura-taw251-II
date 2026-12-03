@@ -14,6 +14,11 @@ async function bootstrap() {
   app.useStaticAssets(UPLOADS_DIR, {prefix: "/uploads"})
   //prefix para que podamos llamar desde localhost:3000/uploads/imagen.jpg
 
+  app.enableCors({
+    origin: "http://localhost:5173",
+    methods: "GET, HEAD, PATCH, DELETE, POST"
+  })
+
   app.useGlobalPipes(new ValidationPipe({
     whitelist: true,
     forbidNonWhitelisted: true,
