@@ -4,7 +4,7 @@ import { AuthService } from './auth.service.js';
 import { LoginDto } from './dto/login.dto.js';
 import { CreateUsuarioDto } from '../usuario/dto/create-usuario.dto.js';
 import { AuthGuard } from './guards/auth.guard.js';
-import { ApiBearerAuth } from '@nestjs/swagger';
+import { ApiBearerAuth, ApiHeader } from '@nestjs/swagger';
 import { Roles } from './decorators/roles.decorator.js';
 import { TipoRol } from '../rol/entities/rol.entity.js';
 import { RolesGuard } from './guards/roles.guard.js';
@@ -15,6 +15,7 @@ import { ChangePasswordDto } from './dto/change-password.dto.js';
 import { ForgotPasswordDto } from './dto/forgot-password.dto.js';
 import { VerifyCodeDto } from './dto/verify-code.dto.js';
 import { ResetPasswordDto } from './dto/reset-password.dto.js';
+import { CaptchaGuard } from '../captcha/captcha.guard.js';
 
 @UseGuards(ThrottlerGuard)
 @Throttle({default: {limit: 8, ttl: 60000}})
@@ -27,11 +28,15 @@ export class AuthController {
 
     @Throttle({default: {limit: 5, ttl: 60000}})
     @Post("login")
+    @UseGuards(CaptchaGuard)
+    @ApiHeader({name: 'cf-turnstile-response', required: true})
     login(@Body() loginDto: LoginDto ) {
         return this.authService.login(loginDto);
     }
 
     @Post("register")
+    @UseGuards(CaptchaGuard)
+    @ApiHeader({name: 'cf-turnstile-response', required: true})
     register(@Body() registerDto: CreateUsuarioDto){
         return this.authService.register(registerDto);
     }

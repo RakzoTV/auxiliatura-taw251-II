@@ -7,12 +7,14 @@ import { jwtConstants } from './constants/jwtConstants.js';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { PasswordReset } from './entities/password-reset.entity.js';
 import { MailModule } from '../mail/mail.module.js';
+import { CaptchaModule } from '../captcha/captcha.module.js';
 
 @Module({
   imports: [
     TypeOrmModule.forFeature([PasswordReset]),
     UsuarioModule,
     MailModule,
+    CaptchaModule,
     JwtModule.register({
       global: true,
       secret: jwtConstants.secret,
