@@ -15,7 +15,7 @@ async function bootstrap() {
   //prefix para que podamos llamar desde localhost:3000/uploads/imagen.jpg
 
   app.enableCors({
-    origin: "http://localhost:5173", 
+    origin: (process.env.FRONT_URL ?? "http://localhost:5173").split(",").map((u) => u.trim()), 
     methods: "GET, HEAD, PATCH, DELETE, POST",
     allowedHeaders: ["Content-Type", "Authorization", "cf-turnstile-response"]
   })

@@ -35,8 +35,8 @@ export class AuthController {
     }
 
     @Post("register")
-    @UseGuards(CaptchaGuard)
-    @ApiHeader({name: 'cf-turnstile-response', required: true})
+    //@UseGuards(CaptchaGuard)
+    //@ApiHeader({name: 'cf-turnstile-response', required: true})
     register(@Body() registerDto: CreateUsuarioDto){
         return this.authService.register(registerDto);
     }

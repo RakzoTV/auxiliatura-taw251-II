@@ -33,16 +33,22 @@ import { CaptchaModule } from './captcha/captcha.module.js';
     }]),
     TypeOrmModule.forRootAsync({
       inject: [ConfigService],
-      useFactory: (config: ConfigService) => ({
-        type: "mysql",
-        host: config.get<string>("DB_HOST"),
-        port: Number(config.get("DB_PORT")),
-        username: config.get<string>("DB_USER"),
-        password: config.get<string>("DB_PASSWORD"),
-        database: config.get<string>("DB_NAME"),
-        autoLoadEntities: true,
-        synchronize: true, //solo en desarrollo, en produccion falso
-      })
+      useFactory: (config: ConfigService) => {
+        const url = config.get<string>("DATABASE_URL");
+        return {
+          type: "postgres" as const,
+          ...(url ? { url } : {
+            host: config.get<string>("DB_HOST"),
+            port: Number(config.get("DB_PORT")),
+            username: config.get<string>("DB_USER"),
+            password: config.get<string>("DB_PASSWORD"),
+            database: config.get<string>("DB_NAME"),
+          }),
+          ssl: config.get<string>("DB_SSL") === "true",
+          autoLoadEntities: true,
+          synchronize: config.get<string>("DB_SYNC") === "true", //solo en desarrollo, en produccion falso
+        }
+      }
     }),
     //DatabaseModule,
     HabitacionModule,
