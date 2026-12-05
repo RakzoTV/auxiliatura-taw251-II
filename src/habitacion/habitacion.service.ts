@@ -10,33 +10,23 @@ import { Repository } from 'typeorm';
 import { extname, join } from 'path';
 import { rename } from 'fs/promises';
 import { UPLOADS_DIR } from '../common/multer.config.js';
+import { CloudinaryService } from '../cloudinary/cloudinary.service.js';
 
 @Injectable()
 export class HabitacionService {
 
   constructor(
     @InjectRepository(Habitacion)
-    private readonly habitacionRepository: Repository<Habitacion>
+    private readonly habitacionRepository: Repository<Habitacion>,
+    private readonly cloudinaryService: CloudinaryService
   ) { }
-
-  private async renameImagen(habitacion: Habitacion, archivo: Express.Multer.File) {
-    const ext = extname(archivo.filename);
-    const slug = habitacion.nombre
-      .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
-      .toLowerCase().replace(/[^a-z0-9]/g, "_");
-    const nombre = `habitacion_${habitacion.idHabitacion}_${slug}_${Date.now()}${ext}`;
-
-    await rename(join(UPLOADS_DIR, archivo.filename), join(UPLOADS_DIR, nombre));
-    return nombre;
-  }
-
 
   async create(createHabitacionDto: CreateHabitacionDto, imagen?: Express.Multer.File) {
     let habitacion = this.habitacionRepository.create(createHabitacionDto);
     habitacion = await this.habitacionRepository.save(habitacion);
 
     if(imagen){
-      habitacion.imagen = await this.renameImagen(habitacion, imagen);
+      habitacion.imagen = await this.cloudinaryService.subirImagen(imagen, `habitacion_${habitacion.idHabitacion}`)
       habitacion = await this.habitacionRepository.save(habitacion);
     }
 
@@ -77,12 +67,11 @@ export class HabitacionService {
   }
 
   async remove(id: number) {
-
-    //Paso 1 verificar que la habitacion exista
-    await this.findOne(id);
-
-    //Paso 2 eliminar la habitacion
-    return await this.habitacionRepository.delete(id);
-    //por detras hace DELETE FROM habitaciones WHERE idHabitacion = ?
+    const habitacion = await this.findOne(id);
+    const resultado = await this.habitacionRepository.delete(id);
+    if(habitacion.imagen){
+      await this.cloudinaryService.eliminarImagen(`habitacion_${id}`).catch(() => {})
+    }
+    return resultado
   }
 }

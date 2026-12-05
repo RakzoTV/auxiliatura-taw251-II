@@ -14,7 +14,7 @@ export class HabitacionController {
   constructor(private readonly habitacionService: HabitacionService) {}
 
   @Post()
-  @Auth([TipoRol.ADMIN])
+  //@Auth([TipoRol.ADMIN])
   @UseInterceptors(FileInterceptor("imagen", imagenMulterOptions))
   @ApiConsumes("multipart/form-data")
   @ApiOperation({ summary: "Crea una nueva habitacion"})

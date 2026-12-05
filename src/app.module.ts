@@ -21,6 +21,7 @@ import { MailService } from './mail/mail.service.js';
 import { MailModule } from './mail/mail.module.js';
 import { CaptchaService } from './captcha/captcha.service.js';
 import { CaptchaModule } from './captcha/captcha.module.js';
+import { CloudinaryModule } from './cloudinary/cloudinary.module.js';
 
 @Module({
   imports: [
@@ -64,7 +65,8 @@ import { CaptchaModule } from './captcha/captcha.module.js';
     UsuarioRolModule,
     ReporteModule,
     MailModule,
-    CaptchaModule],
+    CaptchaModule,
+    CloudinaryModule],
   controllers: [AppController],
   providers: [AppService, MailService, CaptchaService],
 })
