@@ -8,6 +8,8 @@ services:
       POSTGRES_DB: ${DB_NAME}
       TZ: America/La_Paz
       PGTZ: America/La_Paz
+    ports:
+      - "127.0.0.1:5433:5432"
     volumes:
       - pgdata:/var/lib/postgresql/data
     healthcheck:

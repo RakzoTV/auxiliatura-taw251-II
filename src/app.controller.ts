@@ -1,5 +1,6 @@
-import { Controller, Get } from '@nestjs/common';
+import { Controller, Get, NotFoundException } from '@nestjs/common';
 import { AppService } from './app.service.js';
+import { hostname } from 'os';
 
 @Controller()
 export class AppController {
@@ -12,6 +13,16 @@ export class AppController {
 
   @Get("health")
   health() {
-    return { status: "ok"}
+    return { status: "ok", pod: hostname() };
+  }
+
+  @Get("crash")
+  crash(){
+    if(process.env.DEMO !== "true") {
+      throw new NotFoundException();
+    }
+    
+    setTimeout(() => process.exit(1), 1000);
+    return { mensaje: `Apagando ${hostname()}` }
   }
 }
